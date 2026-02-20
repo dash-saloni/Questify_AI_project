@@ -1,0 +1,24 @@
+classDiagram
+    class AuthService {
+        +login(email, password)
+        +verifyToken(token)
+        +getRole()
+    }
+    class SyllabusManager {
+        +uploadSyllabus(file)
+        +parseTopics()
+        +getTopicWeights()
+    }
+    class SynthesisEngine {
+        +constructPrompt(constraints)
+        +callGeminiAPI(prompt)
+        +validateOutput(json)
+    }
+    class PDFRenderer {
+        +createLayout(questions)
+        +addHeader(institution)
+        +generatePDF()
+    }
+    AuthService --> SynthesisEngine : authorizes
+    SyllabusManager --> SynthesisEngine : provides_data
+    SynthesisEngine --> PDFRenderer : triggers

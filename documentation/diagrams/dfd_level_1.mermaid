@@ -1,0 +1,14 @@
+graph TD
+    classDef proc fill:#fff3e0,stroke:#ef6c00,stroke-width:2px;
+    classDef store fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+
+    U[User] --> P1[1.0 Login/Auth]:::proc
+    P1 -->|Session| P2[2.0 Syllabus Loading]:::proc
+    P2 -->|Syllabus Nodes| P3[3.0 Exam Configuration]:::proc
+    P3 -->|Parameters| P4[4.0 AI Synthesis]:::proc
+    P4 <-->|API Calls| G[Gemini Engine]
+    P4 -->|JSON Questions| P5[5.0 PDF Generation]:::proc
+    P5 -->|Blob/File| U
+    P5 -->|Metadata| D[(MySQL Database)]:::store
+    D -->|History| P6[6.0 Vault Management]:::proc
+    P6 -->|Retrieve| U

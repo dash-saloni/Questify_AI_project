@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAGAZ AI - Diagram Previewer</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #38bdf8;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background-color: #1e293b;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid #334155;
+        }
+
+        h2 {
+            border-bottom: 2px solid #334155;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            color: #94a3b8;
+        }
+
+        .mermaid {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #0284c7;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #0369a1;
+        }
+    </style>
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'forest' });
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        <h1>KAGAZ AI - System Architecture Diagrams</h1>
+        <p>Open this file in your browser. You can right-click any diagram to "Save Image As".</p>
+
+        <div class="card">
+            <h2>1. Tiered Architecture Steps</h2>
+            <div class="mermaid">
+                graph TD
+                subgraph Client_Layer [Presentation Tier: Next.js + React]
+                UI[Neural Aura UI]
+                State[Synthesis Wizard State]
+                Val[Pre-flight Validation]
+                end
+
+                subgraph Orchestration_Layer [Logic Tier: Serverless API Routes]
+                Auth[JWT & RBAC Interception]
+                Vec[Syllabus Vectorization]
+                Orch[AI Orchestration Protocol]
+                end
+
+                subgraph Knowledge_Layer [Intelligence Tier: Gemini Engine]
+                Synthesis[Creative Neural Synthesis]
+                Bloom[Cognitive Level Filtering]
+                end
+
+                subgraph Persistence_Layer [Data Tier: MySQL + Prisma]
+                Schema[Relational Schema Integrity]
+                Vault[Secure Paper Vault]
+                Hist[Historical Auditing]
+                end
+
+                UI -->|Action| State
+                State -->|Validated Request| Auth
+                Auth -->|Authorize| Vec
+                Vec -->|Flattened Vectors| Orch
+                Orch -->|Synthesis Prompt| Synthesis
+                Synthesis -->|Constraint Check| Bloom
+                Bloom -->|JSON Question Set| Orch
+                Orch -->|Store Metadata| Schema
+                Schema -->|Commit| Vault
+                Vault -->|Record| Hist
+                Orch -->|Return Preview| State
+                State -->|Render PDF| UI
+
+                classDef presentation fill:#e1f5fe,stroke:#01579b,stroke-width:2px;
+                classDef logic fill:#fff9c4,stroke:#fbc02d,stroke-width:2px;
+                classDef ai fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px;
+                classDef data fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+
+                class UI,State,Val presentation;
+                class Auth,Vec,Orch logic;
+                class Synthesis,Bloom ai;
+                class Schema,Vault,Hist data;
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>2. Logical Architecture</h2>
+            <div class="mermaid">
+                graph TD
+                classDef client fill:#e1f5fe,stroke:#01579b,stroke-width:2px;
+                classDef logic fill:#fff9c4,stroke:#fbc02d,stroke-width:2px;
+                classDef ai fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px;
+                classDef data fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+
+                A[End User]:::client -->|Browses| B[Landing Page]:::client
+                B -->|Authenticates| C[Login Hook]:::logic
+                C -->|Unauthorized| B
+                C -->|Authorized| D[Faculty/Admin Dashboard]:::logic
+                D -->|Step 1: Configure| E[Paper Configurer]:::logic
+                E -->|Step 2: Select Topics| F[Syllabus Ingestion]:::logic
+                F -->|Step 3: AI Synthesis| G[Google Gemini AI]:::ai
+                G -->|Returns JSON| H[Validation Logic]:::logic
+                H -->|Step 4: Preview| I[High-Fidelity PDF Engine]:::logic
+                I -->|Download| J[Printable PDF]:::data
+                D -->|History| K[Secure Vault]:::data
+                K -->|Retrieve| J
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>3. DFD Level 0 (Context Diagram)</h2>
+            <div class="mermaid">
+                graph LR
+                classDef ext fill:#f5f5f5,stroke:#333,stroke-width:2px;
+                classDef sys fill:#bbdefb,stroke:#1976d2,stroke-width:4px;
+
+                U[Admin/Faculty]:::ext -- Auth/Exam Config --> K[KAGAZ AI System]:::sys
+                K -- Generated PDF --> U
+                K -- Synthesis Prompt --> G[Gemini AI Engine]:::ext
+                G -- AI Question Sets --> K
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>4. DFD Level 1 (Process Breakdown)</h2>
+            <div class="mermaid">
+                graph TD
+                classDef proc fill:#fff3e0,stroke:#ef6c00,stroke-width:2px;
+                classDef store fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+
+                U[User] --> P1[1.0 Login/Auth]:::proc
+                P1 -->|Session| P2[2.0 Syllabus Loading]:::proc
+                P2 -->|Syllabus Nodes| P3[3.0 Exam Configuration]:::proc
+                P3 -->|Parameters| P4[4.0 AI Synthesis]:::proc
+                P4 <-->|API Calls| G[Gemini Engine]
+                    P4 -->|JSON Questions| P5[5.0 PDF Generation]:::proc
+                    P5 -->|Blob/File| U
+                    P5 -->|Metadata| D[(MySQL Database)]:::store
+                    D -->|History| P6[6.0 Vault Management]:::proc
+                    P6 -->|Retrieve| U
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>5. ER Diagram (Data Schema)</h2>
+            <div class="mermaid">
+                erDiagram
+                USER ||--o{ PAPER : generates
+                USER {
+                string id PK
+                string email
+                string role
+                string password_hash
+                }
+                SYLLABUS ||--o{ TOPIC : contains
+                SYLLABUS {
+                string id PK
+                string subject
+                string department
+                }
+                TOPIC {
+                string id PK
+                string name
+                int weightage
+                }
+                PAPER ||--o{ QUESTION : contains
+                PAPER {
+                string id PK
+                float marks
+                string title
+                datetime created_at
+                }
+                QUESTION {
+                string id PK
+                string content
+                int cognitive_level
+                }
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>6. Class Diagram (System Structure)</h2>
+            <div class="mermaid">
+                classDiagram
+                class AuthService {
+                +login(email, password)
+                +verifyToken(token)
+                +getRole()
+                }
+                class SyllabusManager {
+                +uploadSyllabus(file)
+                +parseTopics()
+                +getTopicWeights()
+                }
+                class SynthesisEngine {
+                +constructPrompt(constraints)
+                +callGeminiAPI(prompt)
+                +validateOutput(json)
+                }
+                class PDFRenderer {
+                +createLayout(questions)
+                +addHeader(institution)
+                +generatePDF()
+                }
+                AuthService --> SynthesisEngine : authorizes
+                SyllabusManager --> SynthesisEngine : provides_data
+                SynthesisEngine --> PDFRenderer : triggers
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

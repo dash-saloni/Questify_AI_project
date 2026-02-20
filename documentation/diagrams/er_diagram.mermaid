@@ -1,0 +1,31 @@
+erDiagram
+    USER ||--o{ PAPER : generates
+    USER {
+        string id PK
+        string email
+        string role
+        string password_hash
+    }
+    SYLLABUS ||--o{ TOPIC : contains
+    SYLLABUS {
+        string id PK
+        string subject
+        string department
+    }
+    TOPIC {
+        string id PK
+        string name
+        int weightage
+    }
+    PAPER ||--o{ QUESTION : contains
+    PAPER {
+        string id PK
+        float marks
+        string title
+        datetime created_at
+    }
+    QUESTION {
+        string id PK
+        string content
+        int cognitive_level
+    }

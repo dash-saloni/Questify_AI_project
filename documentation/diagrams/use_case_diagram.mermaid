@@ -1,0 +1,26 @@
+graph LR
+    classDef actor fill:#e1f5fe,stroke:#01579b,stroke-width:2px;
+    classDef uc fill:#ffffff,stroke:#4caf50,stroke-width:1px;
+
+    subgraph KAGAZ_AI_SYSTEM
+        UC1(Login / Auth):::uc
+        UC2(Manage Faculty):::uc
+        UC3(Upload Syllabus):::uc
+        UC4(Create New Paper):::uc
+        UC5(Configure Pattern):::uc
+        UC6(Download PDF):::uc
+        UC7(View Historical Vault):::uc
+    end
+    Admin((System Admin)):::actor
+    Faculty((Educator/Faculty)):::actor
+    
+    Admin --> UC1
+    Admin --> UC2
+    Admin --> UC7
+    
+    Faculty --> UC1
+    Faculty --> UC3
+    Faculty --> UC4
+    Faculty --> UC5
+    Faculty --> UC6
+    Faculty --> UC7

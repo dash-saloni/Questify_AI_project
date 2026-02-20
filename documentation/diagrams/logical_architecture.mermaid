@@ -1,0 +1,18 @@
+graph TD
+    classDef client fill:#e1f5fe,stroke:#01579b,stroke-width:2px;
+    classDef logic fill:#fff9c4,stroke:#fbc02d,stroke-width:2px;
+    classDef ai fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px;
+    classDef data fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+
+    A[End User]:::client -->|Browses| B[Landing Page]:::client
+    B -->|Authenticates| C[Login Hook]:::logic
+    C -->|Unauthorized| B
+    C -->|Authorized| D[Faculty/Admin Dashboard]:::logic
+    D -->|Step 1: Configure| E[Paper Configurer]:::logic
+    E -->|Step 2: Select Topics| F[Syllabus Ingestion]:::logic
+    F -->|Step 3: AI Synthesis| G[Google Gemini AI]:::ai
+    G -->|Returns JSON| H[Validation Logic]:::logic
+    H -->|Step 4: Preview| I[High-Fidelity PDF Engine]:::logic
+    I -->|Download| J[Printable PDF]:::data
+    D -->|History| K[Secure Vault]:::data
+    K -->|Retrieve| J

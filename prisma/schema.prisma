@@ -1,0 +1,77 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  engineType = "library"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model User {
+  facultyCode String   @id
+  email       String   @unique
+  password    String
+  name        String?
+  mobile      String?
+  role        String   @default("faculty")
+  status      String   @default("active")
+  verified    Boolean  @default(false)
+  idProofUrl  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  questionPapers QuestionPaper[]
+}
+
+model QuestionPaper {
+  id        String   @id @default(cuid())
+  subject   String
+  subjectCode String?
+  examType  String
+  semester  String?
+  duration  Int
+  totalMarks Int
+  createdAt DateTime @default(now())
+  
+  userId    String
+  user      User     @relation(fields: [userId], references: [facultyCode])
+  
+  sections  Section[]
+}
+
+model Section {
+  id              String         @id @default(cuid())
+  name            String
+  questionPaperId String
+  questionPaper   QuestionPaper  @relation(fields: [questionPaperId], references: [id], onDelete: Cascade)
+  
+  questions       Question[]
+}
+
+model Question {
+  id              String   @id @default(cuid())
+  text            String   @db.Text
+  marks           Int
+  type            String
+  sectionName     String?
+  includeOptions  Boolean  @default(false)
+  optionStyle     String?
+  questionIndex   Int
+  
+  sectionId       String
+  section         Section  @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+}
+
+model SystemSettings {
+  id            Int      @id @default(1)
+  brandName     String   @default("KAGAZ")
+  tagline       String   @default("the question generator")
+  storageQuota  Int      @default(100) // in MB
+  updatedAt     DateTime @updatedAt
+}
